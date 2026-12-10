@@ -405,6 +405,19 @@
 
 &uart2 {
 	status = "okay";
+
+	/*
+	 * RTL8822BS (Fn-Link 6222B) Bluetooth, H5 on uart2m1 (TX/RX only, no
+	 * RTS/CTS). BT_REG_ON is gpio1 PD0 (stock Android DTB). The kernel
+	 * console must not use ttyS2. "realtek,rtl8822bs-bt" is only in the
+	 * ophub kernel's hci_uart, not in mainline. The firmware config
+	 * rtl_bt/rtl8822bs_config.bin turns on HW flow control, so it needs a
+	 * patched copy in /lib/firmware/updates (see docs/BLUETOOTH.md).
+	 */
+	bluetooth {
+		compatible = "realtek,rtl8822bs-bt";
+		enable-gpios = <&gpio1 RK_PD0 GPIO_ACTIVE_HIGH>;
+	};
 };
 
 &usb20_otg {
