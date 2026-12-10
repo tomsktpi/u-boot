@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * (C) Copyright 2018-2019 Rockchip Electronics Co., Ltd
+ */
+
+#include "rk3328-u-boot.dtsi"
+#include "rk3328-sdram-ddr4-666.dtsi"
+
+/ {
+	smbios {
+		compatible = "u-boot,sysinfo-smbios";
+
+		smbios {
+			system {
+				manufacturer = "firefly";
+				product = "roc-rk3328-cc";
+			};
+
+			baseboard {
+				manufacturer = "firefly";
+				product = "roc-rk3328-cc";
+			};
+
+			chassis {
+				manufacturer = "firefly";
+				product = "roc-rk3328-cc";
+			};
+		};
+	};
+};
+
+&usb20_otg {
+	/* OTG in U-Boot for rockusb and ums; Linux uses host mode */
+	dr_mode = "otg";
+	hnp-srp-disable;
+};
+
+&vcc_sd {
+	bootph-pre-ram;
+};
+
+/ {
+	aliases {
+		mmc2 = &sdio_ext;
+	};
+};
+
+&sdio_ext {
+	bootph-some-ram;
+};
+
+&vcc_sys {
+bootph-some-ram;
+};
+
+&vcc_host1_5v {
+bootph-some-ram;
+};
+
+&vcc_host0_5v {
+bootph-some-ram;
+};
+
+&u2phy {
+bootph-some-ram;
+};
+
+&u2phy_host {
+bootph-some-ram;
+};
+
+&u2phy_otg {
+bootph-some-ram;
+};
+
+&usb20_otg {
+bootph-some-ram;
+};
+
+&usb_host0_ehci {
+bootph-some-ram;
+};
+
+&usb_host0_ohci {
+bootph-some-ram;
+};
+
+&usbdrd3 {
+bootph-some-ram;
+};

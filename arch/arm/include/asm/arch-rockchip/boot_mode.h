@@ -6,11 +6,11 @@
 /* normal boot */
 #define BOOT_NORMAL		(REBOOT_FLAG + 0)
 /* enter loader rockusb mode */
-#define BOOT_LOADER		(REBOOT_FLAG + 1)
+#define BOOT_LOADER		0xEF08A53C
 /* enter recovery */
 #define BOOT_RECOVERY		(REBOOT_FLAG + 3)
 /* enter fastboot mode */
-#define BOOT_FASTBOOT		(REBOOT_FLAG + 9)
+#define BOOT_FASTBOOT		0xEF08A53C
 /* enter charging mode */
 #define BOOT_CHARGING		(REBOOT_FLAG + 11)
 /* enter usb mass storage mode */
