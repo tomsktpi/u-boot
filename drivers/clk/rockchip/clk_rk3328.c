@@ -458,6 +458,10 @@ static ulong rk3328_mmc_get_clk(struct rk3328_cru *cru, uint clk_id)
 	case SCLK_EMMC:
 		con_id = 32;
 		break;
+	case HCLK_SDMMC_EXT:
+	case SCLK_SDMMC_EXT:
+		con_id = 43;
+		break;
 	default:
 		return -EINVAL;
 	}
@@ -485,6 +489,10 @@ static ulong rk3328_mmc_set_clk(struct rk3328_cru *cru,
 	case HCLK_EMMC:
 	case SCLK_EMMC:
 		con_id = 32;
+		break;
+	case HCLK_SDMMC_EXT:
+	case SCLK_SDMMC_EXT:
+		con_id = 43;
 		break;
 	default:
 		return -EINVAL;
@@ -682,8 +690,10 @@ static ulong rk3328_clk_get_rate(struct clk *clk)
 		return 0;
 	case HCLK_SDMMC:
 	case HCLK_EMMC:
+	case HCLK_SDMMC_EXT:
 	case SCLK_SDMMC:
 	case SCLK_EMMC:
+	case SCLK_SDMMC_EXT:
 		rate = rk3328_mmc_get_clk(priv->cru, clk->id);
 		break;
 	case SCLK_I2C0:
@@ -724,8 +734,10 @@ static ulong rk3328_clk_set_rate(struct clk *clk, ulong rate)
 		return 0;
 	case HCLK_SDMMC:
 	case HCLK_EMMC:
+	case HCLK_SDMMC_EXT:
 	case SCLK_SDMMC:
 	case SCLK_EMMC:
+	case SCLK_SDMMC_EXT:
 		ret = rk3328_mmc_set_clk(priv->cru, clk->id, rate);
 		break;
 	case SCLK_I2C0:
