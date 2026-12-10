@@ -170,7 +170,8 @@
 	phy-mode = "rgmii";
 	pinctrl-names = "default";
 	pinctrl-0 = <&rgmiim1_pins>;
-	snps,reset-gpio = <&gpio1 RK_PC1 GPIO_ACTIVE_LOW>;
+	/* PHY reset is gpio2 PC1 (stock Android DTB); gpio1 PC1 is mac_txd2 of rgmiim1 */
+	snps,reset-gpio = <&gpio2 RK_PC1 GPIO_ACTIVE_LOW>;
 	snps,reset-active-low;
 	snps,reset-delays-us = <0 10000 30000>;
 	snps,rxpbl = <0x4>;
@@ -319,8 +320,8 @@
 	vccio2-supply = <&vcc18_emmc>;
 	vccio3-supply = <&vcc_18>;
 	vccio4-supply = <&vcc_18>;
-	vccio5-supply = <&vcc_18>;
-	vccio6-supply = <&vcc_18>;
+	vccio5-supply = <&vcc_io>;	/* 3.3 V, as in stock Android DTB */
+	vccio6-supply = <&vcc_io>;	/* 3.3 V, as in stock Android DTB */
 	pmuio-supply = <&vcc_io>;
 };
 
