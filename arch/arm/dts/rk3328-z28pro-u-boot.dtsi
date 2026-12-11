@@ -12,18 +12,18 @@
 
 		smbios {
 			system {
-				manufacturer = "firefly";
-				product = "roc-rk3328-cc";
+				manufacturer = "Alfawise";
+				product = "Z28 Pro";
 			};
 
 			baseboard {
-				manufacturer = "firefly";
-				product = "roc-rk3328-cc";
+				manufacturer = "Alfawise";
+				product = "Z28 Pro";
 			};
 
 			chassis {
-				manufacturer = "firefly";
-				product = "roc-rk3328-cc";
+				manufacturer = "Alfawise";
+				product = "Z28 Pro";
 			};
 		};
 	};
@@ -33,10 +33,6 @@
 	/* OTG in U-Boot for rockusb and ums; Linux uses host mode */
 	dr_mode = "otg";
 	hnp-srp-disable;
-};
-
-&vcc_sd {
-	bootph-pre-ram;
 };
 
 / {
@@ -54,10 +50,6 @@ bootph-some-ram;
 };
 
 &vcc_host1_5v {
-bootph-some-ram;
-};
-
-&vcc_host0_5v {
 bootph-some-ram;
 };
 

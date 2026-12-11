@@ -4,7 +4,7 @@
 
 / {
 	model = "Alfawise Z28 Pro";
-	compatible = "azw,beelink-a1", "rockchip,rk3328";
+	compatible = "alfawise,z28-pro", "rockchip,rk3328";
 
 	aliases {
 		ethernet0 = &gmac2io;
@@ -57,20 +57,6 @@
 		vin-supply = <&vcc_sys>;
 	};
 
-	vcc_host0_5v: vcc-host0-5v-regulator {
-		compatible = "regulator-fixed";
-		regulator-name = "vcc_host0_5v";
-		vin-supply = <&vcc_sys>;
-	};
-
-	vcc_sd: sdmmc-regulator {
-		compatible = "regulator-fixed";
-		regulator-name = "vcc_sd";
-		regulator-min-microvolt = <3300000>;
-		regulator-max-microvolt = <3300000>;
-		vin-supply = <&vcc_io>;
-	};
-
 	ir-receiver {
 		compatible = "gpio-ir-receiver";
 		gpios = <&gpio2 RK_PA2 GPIO_ACTIVE_LOW>;
@@ -118,6 +104,24 @@
 			linux,code = <0x168>;
 			press-threshold-microvolt = <17000>;
 		};
+	};
+
+	spdif_sound: spdif-sound {
+		compatible = "simple-audio-card";
+		simple-audio-card,name = "SPDIF";
+
+		simple-audio-card,cpu {
+			sound-dai = <&spdif>;
+		};
+
+		simple-audio-card,codec {
+			sound-dai = <&spdif_dit>;
+		};
+	};
+
+	spdif_dit: spdif-dit {
+		compatible = "linux,spdif-dit";
+		#sound-dai-cells = <0>;
 	};
 };
 
@@ -343,27 +347,6 @@
 			rockchip,pins = <0 RK_PA0 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
-
-	wifi {
-		bt_dis: bt-dis {
-			rockchip,pins = <2 RK_PC5 RK_FUNC_GPIO &pcfg_output_low>;
-		};
-		bt_wake_host: bt-wake-host {
-			rockchip,pins = <2 RK_PC0 RK_FUNC_GPIO &pcfg_pull_up>;
-		};
-		chip_en: chip-en {
-			rockchip,pins = <2 RK_PC3 RK_FUNC_GPIO &pcfg_output_low>;
-		};
-		host_wake_bt: host-wake-bt {
-			rockchip,pins = <2 RK_PB7 RK_FUNC_GPIO &pcfg_output_high>;
-		};
-		wl_dis: wl-dis {
-			rockchip,pins = <3 RK_PB0 RK_FUNC_GPIO &pcfg_output_low>;
-		};
-		wl_wake_host: wl-wake-host {
-			rockchip,pins = <3 RK_PA1 RK_FUNC_GPIO &pcfg_pull_up>;
-		};
-	};
 };
 
 &saradc {
@@ -374,9 +357,15 @@
 &sdmmc {
 	bus-width = <4>;
 	cap-sd-highspeed;
+	cap-sdio-irq;
 	disable-wp;
 	keep-power-in-suspend;
-	max-frequency = <15000000>;
+	/*
+	 * Stock DTB runs SDR104 at 150 MHz, but mainline needs CMD11 for UHS and
+	 * the RTL8822BS (IO fixed at 1.8 V) never answers it, so stay in SDIO
+	 * high-speed mode.
+	 */
+	max-frequency = <50000000>;
 	mmc-pwrseq = <&sdio_pwrseq>;
 	non-removable;
 	pinctrl-names = "default";
@@ -387,7 +376,14 @@
 	status = "okay";
 };
 
+&spdif {
+	pinctrl-0 = <&spdifm0_tx>;	/* gpio0 PD3, as in stock DTB */
+	status = "okay";
+};
+
 &tsadc {
+	rockchip,hw-tshut-mode = <0>;		/* CRU reset, as in stock DTB */
+	rockchip,hw-tshut-polarity = <1>;	/* active high, as in stock DTB */
 	status = "okay";
 };
 
