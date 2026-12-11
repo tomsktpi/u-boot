@@ -430,7 +430,7 @@
 };
 
 &usb_host0_ohci {
-	status = "disabled";
+	status = "okay";	/* full/low-speed companion of ehci, as in stock Android DTB */
 };
 
 &usbdrd3 {
